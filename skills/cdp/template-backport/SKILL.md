@@ -23,7 +23,9 @@ use. Read its build files, its agent instructions (such as `AGENTS.md`) and `git
 | `cdp-java-backend-template` | `pom.xml` |
 | `cdp-python-backend-template` | `pyproject.toml`, `app/main.py` |
 
-If it is unclear, ask.
+Check the signs in the commit that applied the template (see below), not in the current code, because the team may have
+added or removed dependencies since. If the first commit is called "initial commit from <template>@<tag>", use the
+template it names. If it is still unclear, ask.
 
 If the user gives a cut-off date, use it as the start date. Turn a relative one, such as "last 3 months", into a real
 date, and add `T00:00:00`, because Git otherwise uses the current time of day and can miss commits.
@@ -45,7 +47,7 @@ machine can be out of date. If the clone fails, stop and say so. Do not work fro
 Here `<template-repo>` is that folder and `<ref>` is `origin/main`.
 
 ```bash
-git clone --filter=blob:none https://github.com/DEFRA/<template>.git <template-repo>
+git clone https://github.com/DEFRA/<template>.git <template-repo>
 git -C <template-repo> log <ref> --first-parent --since=<start-date> --date=short --stat --format='%n%h %ad %s%n%b'
 ```
 
@@ -66,7 +68,8 @@ treat every change as something to compare, not something the service once had.
 
 Leave out:
 
-- Dependency and runtime version bumps, unless a fix needs one.
+- Dependency and runtime version bumps, unless a fix needs one or the bump is itself the fix (the commit message
+  describes a bug or security problem).
 - Changes to the template's own example code, README or housekeeping.
 - Changes that were later reverted or replaced. The template's code at `<ref>` is the target, not each step on the way.
 
@@ -76,6 +79,8 @@ Many titles are vague, such as "Merge pull request #138". Judge those by the fil
 ```bash
 git -C <template-repo> show -m --first-parent <commit> -- . ':!package-lock.json' ':!uv.lock'
 ```
+
+If that prints no diff, only a lockfile changed: read the commit message and run it again without the exclusions.
 
 Group commits that belong to the same improvement. Then check each improvement against the service's **current code**,
 because the team may already have made the change themselves. Mark it as missing, already done, or not applicable (for
@@ -100,7 +105,8 @@ Then list, in one line each, what you left out and why, so the user can disagree
 3. Make the change. Keep the service's folders, code style and test framework. Bring over the template's tests for it,
    adapted to the service. Leave out unrelated changes from the same commit.
 4. Run the tests and lint again, and check the behaviour the change is meant to fix, not only that the tests pass. For
-   a Dockerfile change, build the image, start it and call `/health`. Fix and repeat until everything passes.
+   a Dockerfile change, build the image, start it and call `/health`. Fix and repeat until there are no
+   failures that step 2 did not already show. Report those existing failures, but do not fix them.
 
 Stop and ask when:
 
