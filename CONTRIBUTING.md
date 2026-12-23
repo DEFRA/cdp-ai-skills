@@ -29,6 +29,11 @@ Skills are grouped by owner:
 
 The owner's plugin picks up every skill folder under `skills/<owner>/`, so `marketplace.json` needs no change.
 
+## Template changes and `template-backport`
+
+The skill finds improvements in the templates' git history, so a new one needs no change here. It relies on the commit
+message, so say what the change fixes and why.
+
 ## New team onboarding
 
 When a team adds its first shared skill:

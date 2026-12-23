@@ -10,6 +10,7 @@ including GitHub Copilot, Cursor, Codex, Gemini CLI and Claude Code.
 | Owner | Skill | What it does |
 |---|---|---|
 | `cdp` | [`prr`](skills/cdp/prr/SKILL.md) | Self-check for CDP readiness before applying for a platform PRR |
+| `cdp` | [`template-backport`](skills/cdp/template-backport/SKILL.md) | Backport chosen CDP template improvements (Node.js, .NET, Java, Python) into an existing service |
 
 The `prr` skill gives the same kind of code-level checks as the platform PRR (for example noisy-neighbour risk and
 statelessness), but it is not a replacement for the platform PRR run in AWS by `cdp-prr-agent`.
